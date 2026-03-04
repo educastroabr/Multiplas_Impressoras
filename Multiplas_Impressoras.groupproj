@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{4B17E206-71D6-48B9-9B49-0452F6E3C01C}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Exemplo.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Exemplo">
+        <MSBuild Projects="Exemplo.dproj"/>
+    </Target>
+    <Target Name="Exemplo:Clean">
+        <MSBuild Projects="Exemplo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Exemplo:Make">
+        <MSBuild Projects="Exemplo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Exemplo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Exemplo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Exemplo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
